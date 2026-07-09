@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+build/
+runtime/
+browsers/
+
+# Runtime / secrets
+storage/
+dist/
+*.log
+
+# Sensitive API captures (cookies, tokens)
+京东工单相关接口.md
+
+# IDE
+.idea/
+.vscode/

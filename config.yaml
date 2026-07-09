@@ -1,0 +1,34 @@
+# 轮询间隔（秒）：每隔多久检查一次工单是否有新回复
+poll_interval_seconds: 60
+
+# 京东商家 pin：留空则登录后自动从 Cookie 读取，一般无需修改
+jd_pin: ""
+
+# 新回复时的通知行为
+notify:
+  # 是否弹出 Windows 桌面通知
+  desktop: true
+  # 收到新回复时是否自动打开工单详情页
+  open_browser: true
+  # 是否播放提示音
+  play_sound: true
+
+# 监控哪些工单
+monitor:
+  # 工单状态码：0=处理中（一般不用改）
+  status_codes: [0]
+  # 每次拉取工单列表的数量
+  page_size: 50
+
+# 浏览器相关
+browser:
+  # 是否无界面运行：false=显示浏览器窗口（推荐，便于登录和保持登录态）
+  headless: false
+  # 等待手动登录的最长时间（秒）
+  login_timeout_seconds: 300
+  # 京东登录页地址
+  login_url: "https://passport.jd.com/new/login.aspx?ReturnUrl=https%3A%2F%2Fjos.jd.com%2F"
+  # 工单列表页地址（工具会保持停留在此页轮询）
+  console_url: "https://open-console.jd.com/v2/#/support/work/list"
+  # 工单详情页地址模板，{ticket_id} 会被替换为实际工单号
+  ticket_detail_url_template: "https://open-console.jd.com/v2/#/support/work/detail?ticketId={ticket_id}"
