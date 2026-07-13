@@ -3,16 +3,21 @@ cd /d "%~dp0"
 
 set "PYTHON_EXE="
 if defined CONDA_ROOT if exist "%CONDA_ROOT%\python.exe" set "PYTHON_EXE=%CONDA_ROOT%\python.exe"
-if not defined PYTHON_EXE if exist "D:\IT\Env\anaconda3\python.exe" set "PYTHON_EXE=D:\IT\Env\anaconda3\python.exe"
-if not defined PYTHON_EXE set "PYTHON_EXE=python"
+if not defined PYTHON_EXE (
+    where py >nul 2>&1
+    if not errorlevel 1 set "PYTHON_EXE=py -3"
+)
+if not defined PYTHON_EXE (
+    where python >nul 2>&1
+    if not errorlevel 1 set "PYTHON_EXE=python"
+)
 
-"%PYTHON_EXE%" --version >nul 2>&1
-if errorlevel 1 goto no_python
+if not defined PYTHON_EXE goto no_python
 
-echo Using: 
-"%PYTHON_EXE%" --version
+echo Using:
+%PYTHON_EXE% --version
 
-"%PYTHON_EXE%" -m venv .venv
+%PYTHON_EXE% -m venv .venv
 if errorlevel 1 exit /b 1
 
 call .venv\Scripts\activate.bat
@@ -27,7 +32,6 @@ echo Done. Run: run.bat
 exit /b 0
 
 :no_python
-echo Anaconda Python not found.
-echo Expected: D:\IT\Env\anaconda3\python.exe
-echo Or set CONDA_ROOT to your Anaconda install path.
+echo Python not found.
+echo Install Python 3.11+ and add to PATH, or set CONDA_ROOT to your Conda install path.
 exit /b 1

@@ -49,7 +49,7 @@
 2. 双击 **`启动.bat`**
 3. 首次等待安装完成（需联网），再登录京东
 
-> 源码版若公司策略禁用 PowerShell，可安装 [Python 3.11+](https://www.python.org/downloads/) 后再双击 `启动.bat`，或改用便携版。
+> 源码版若 PowerShell 被环境策略禁用，可安装 [Python 3.11+](https://www.python.org/downloads/) 后再双击 `启动.bat`，或改用便携版。
 
 ---
 

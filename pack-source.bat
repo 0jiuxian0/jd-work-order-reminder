@@ -1,10 +1,18 @@
 @echo off
 cd /d "%~dp0"
 
-set PYTHON_EXE=
-if exist .venv\Scripts\python.exe set PYTHON_EXE=.venv\Scripts\python.exe
-if not defined PYTHON_EXE if exist D:\IT\Env\anaconda3\python.exe set PYTHON_EXE=D:\IT\Env\anaconda3\python.exe
-if not defined PYTHON_EXE set PYTHON_EXE=python
+set "PYTHON_EXE="
+if exist .venv\Scripts\python.exe set "PYTHON_EXE=.venv\Scripts\python.exe"
+if not defined PYTHON_EXE (
+    where py >nul 2>&1
+    if not errorlevel 1 set "PYTHON_EXE=py -3"
+)
+if not defined PYTHON_EXE (
+    where python >nul 2>&1
+    if not errorlevel 1 set "PYTHON_EXE=python"
+)
+
+if not defined PYTHON_EXE goto no_python
 
 "%PYTHON_EXE%" --version >nul 2>&1
 if errorlevel 1 goto no_python
